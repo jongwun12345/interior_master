@@ -66,7 +66,17 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 </div>
 <div class="panel">
 <div class="between"><h2>공정별 견적 내역</h2><div class="actions no-print"><button onclick="addRow()">＋ 품목 추가</button><button onclick="addCategoryBlock()">＋ 공정 선택 추가</button></div></div>
-<div class="tablewrap"><table id="estimateTable"><thead><tr><th>공정</th><th>품목 / 작업 내용</th><th>규격</th><th>단위</th><th class="num">수량</th><th class="num">자재 원가</th><th class="num">노무 원가</th><th class="num">기타 원가</th><th class="num">원가 합계</th><th class="num no-print">관리</th></tr></thead><tbody id="lineItems"></tbody></table></div>
+<div class="tablewrap"><table id="estimateTable"><thead>
+<tr>
+<th>공정</th>
+<th>헤베</th>
+<th>단위</th>
+<th>수량</th>
+<th>자재 원가</th>
+<th>노무 원가</th>
+<th>원가 합계</th>
+</tr>
+</thead>
 <p class="hint">자재 원가·노무 원가·기타 원가는 단위당 금액입니다. 수량을 곱해 실행 원가를 계산합니다. 자재 선택 시 등록 단가를 불러올 수 있습니다.</p>
 </div>
 <div class="panel">
