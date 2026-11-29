@@ -102,7 +102,7 @@ table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:9px 8px;
 </main></div><div id="notice"></div>
 <script>
 const KEY='interiorMaster_v1';
-const defaults=['철거','목공','설비','전기','타일','도장','도배','금속','유리','가구'];
+const defaults=['철거','목공','설비','전기','타일','도장','도배','금속','유리','가구','조명','방수'];
 let db=loadDB(), currentId=null, rows=[];
 function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{categories:defaults,materials:[],customers:[],estimates:[]}}catch(e){return {categories:defaults,materials:[],customers:[],estimates:[]}}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
