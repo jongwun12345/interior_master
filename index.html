@@ -136,7 +136,7 @@ function newEstimate(){currentId=null;rows=[blankRow()];set('qNo',new Date().toI
 function addRow(){rows.push(blankRow());renderRows()}
 function addCategoryBlock(){let c=prompt('추가할 공정을 선택하거나 새 공정명을 입력하세요.',db.categories.join(', '));if(!c)return;if(!db.categories.includes(c)){db.categories.push(c);persist()}rows.push({...blankRow(),cat:c});renderRows()}
 function renderRows(){lineItems.innerHTML=rows.map((r,i)=>`<tr>
-<td><select onchange="rows[${i}].cat=this.value">${db.categories.map(c=>`<option ${c===r.cat?'selected':''}>${esc(c)}</option>`).join('')}<option ${!db.categories.includes(r.cat)?'selected':''}>${esc(r.cat)}</option></select></td>
+<td><select onchange="rows[${i}].cat=this.value">${[...new Set([...db.categories,r.cat])].map(c=>`<option ${c===r.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></td>
 <td><input value="${esc(r.name)}" placeholder="품목/작업" onchange="rows[${i}].name=this.value"></td><td><input value="${esc(r.spec)}" placeholder="규격" onchange="rows[${i}].spec=this.value"></td><td><input value="${esc(r.unit)}" onchange="rows[${i}].unit=this.value"></td>
 <td><input type="number" min="0" step=".01" value="${r.qty}" onchange="rows[${i}].qty=+this.value;calculate()"></td>
 <td><input type="number" min="0" value="${r.mat}" onchange="rows[${i}].mat=+this.value;calculate()"></td>
