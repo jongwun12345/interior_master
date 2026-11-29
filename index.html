@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interior Master | 인테리어 견적 관리</title>
-<title>Interior Master test | 인테리어 견적 관리</title>
+
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8ef;--primary:#2457d6;--soft:#edf2ff;--green:#087b55;--red:#c0392b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif}
@@ -25,7 +25,8 @@ table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:9px 8px;
 @media(max-width:900px){.shell{grid-template-columns:1fr;padding:12px}nav{position:static;display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){header{padding:14px}.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr 1fr}.panel{padding:12px}.pagehead h1{font-size:20px}}
 @media print{body{background:white}.no-print,header,nav,.pagehead .actions{display:none!important}.shell{display:block;padding:0;max-width:none}.page{display:none!important}#page-estimate{display:block!important}.panel{border:0;padding:5px;margin:0}.print-only{display:block!important}#estimateTable{min-width:0}#estimateTable input,#estimateTable select{border:0;padding:0;appearance:none}th,td{padding:6px 4px;font-size:11px}.print-header{display:block!important}}
-.print-header{display:none}
+.print-header,.print-only{display:none}
+@media print{.print-header,.print-only{display:block!important}}
 </style></head>
 <body>
 <header><div class="brand">INTERIOR MASTER
@@ -46,7 +47,7 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <div class="pagehead"><h1>대시보드</h1><div class="actions"><button class="primary" onclick="newEstimate()">＋ 새 견적 작성</button></div></div>
 <div class="grid"><div class="stat"><span>저장된 견적서</span><strong id="statQuotes">0건</strong></div><div class="stat"><span>등록된 자재</span><strong id="statMaterials">0개</strong></div><div class="stat"><span>등록된 고객</span><strong id="statCustomers">0명</strong></div><div class="stat"><span>공정 분류</span><strong id="statCategories">0개</strong></div></div>
 <div class="panel"><h2>최근 견적서</h2><div id="recentList" class="empty">아직 저장된 견적서가 없습니다.</div></div>
-<div class="panel"><h2>첫 사용 안내</h2><ol class="muted"><li>공정 관리에서 우리 회사에 맞는 공정을 추가하거나 수정하세요.</li><li>자재 단가 관리에서 자주 쓰는 자재와 매입 단가를 등록하세요.</li><li>견적서 작성에서 고객·현장과 품목별 원가를 입력하세요.</li><li>PDF는 인쇄 버튼을 누른 뒤 프린터 대상을 “PDF로 저장”으로 선택하세요.</li></ol><p class="hint">현재 버전은 별도 서버 없이 브라우저 저장소를 사용합니다. 브라우저 데이터 삭제 전 JSON 백업을 권장합니다.</p></div>
+<div class="panel"><h2>첫 사용 안내</h2><div class="actions"><button onclick="backup()">데이터 백업</button><button onclick="restore()">백업 복원</button></div><ol class="muted"><li>공정 관리에서 우리 회사에 맞는 공정을 추가하거나 수정하세요.</li><li>자재 단가 관리에서 자주 쓰는 자재와 매입 단가를 등록하세요.</li><li>견적서 작성에서 고객·현장과 품목별 원가를 입력하세요.</li><li>PDF는 인쇄 버튼을 누른 뒤 프린터 대상을 “PDF로 저장”으로 선택하세요.</li></ol><p class="hint">현재 버전은 별도 서버 없이 브라우저 저장소를 사용합니다. 브라우저 데이터 삭제 전 JSON 백업을 권장합니다.</p></div>
 </section>
 <section id="page-estimate" class="page">
 <div class="pagehead"><h1 id="estimateHeading">신규 견적서</h1><div class="actions no-print"><button onclick="saveEstimate()" class="primary">저장</button><button onclick="duplicateCurrent()">복사</button><button onclick="printQuote()">PDF / 인쇄</button><button onclick="exportCSV()">엑셀용 CSV</button></div></div>
@@ -76,8 +77,8 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <th>노무 원가</th>
 <th>원가 합계</th>
 </tr>
-</thead>
-<p class="hint">자재 원가·노무 원가·기타 원가는 단위당 금액입니다. 수량을 곱해 실행 원가를 계산합니다. 자재 선택 시 등록 단가를 불러올 수 있습니다.</p>
+</thead><tbody id="lineItems"></tbody></table></div>
+<p class="hint">헤베는 면적 기록용(㎡)입니다. 자재·노무 단가에 수량을 곱합니다. 기존 견적의 기타 원가는 보존하여 합계에 반영합니다.</p>
 </div>
 <div class="panel">
 <h2>원가 및 이윤 설정</h2>
@@ -117,6 +118,8 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 const KEY='interiorMaster_v1';
 const defaults=['철거','목공','설비','전기','타일','도장','도배','금속','유리','가구','조명','방수'];
 let db=loadDB(), currentId=null, rows=[];
+db.categories=[...new Set(db.categories.map(c=>String(c).trim()).filter(Boolean))];
+function nextNo(){const y=new Date().getFullYear();let n=Number(db.sequences?.[y])||0;for(const e of db.estimates){const m=String(e.no).match(/^(?:견적-)?(\d{4})(?:\d{4})?-(\d+)(?:-복사)?$/);if(m&&Number(m[1])===y)n=Math.max(n,Number(m[2]));}return y+"-"+String(n+1).padStart(3,"0");}
 function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{categories:defaults,materials:[],customers:[],estimates:[]}}catch(e){return {categories:defaults,materials:[],customers:[],estimates:[]}}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function money(n){return Math.round(Number(n)||0).toLocaleString('ko-KR')+'원'}
@@ -134,17 +137,17 @@ function renderMaterials(){materialList.innerHTML=db.materials.length?db.materia
 function renderCategories(){categoryList.innerHTML=db.categories.map((c,i)=>`<div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(c)}</b><div class="actions"><button class="small" onclick="renameCategory(${i})">이름 변경</button><button class="small danger" onclick="removeCategory(${i})">삭제</button></div></div>`).join('')}
 function renderCustomers(){customerList.innerHTML=db.customers.length?db.customers.map((c,i)=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.site)}</td><td>${esc(c.address)}</td><td><button class="small" onclick="editCustomer(${i})">수정</button> <button class="small danger" onclick="db.customers.splice(${i},1);persist()">삭제</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">등록된 고객이 없습니다.</td></tr>'}
 function addCategory(){let x=prompt('추가할 공정명을 입력하세요.');if(x&&x.trim()&&!db.categories.includes(x.trim())){db.categories.push(x.trim());persist()}}
-function renameCategory(i){let x=prompt('공정명 변경',db.categories[i]);if(x&&x.trim()){db.categories[i]=x.trim();persist();renderRows()}}
+function renameCategory(i){let x=prompt('공정명 변경',db.categories[i]);if(x&&x.trim()){x=x.trim();if(db.categories.includes(x)&&db.categories[i]!==x){notice('이미 있는 공정입니다.');return}const old=db.categories[i];db.categories[i]=x;rows.forEach(r=>{if(r.cat===old)r.cat=x});db.materials.forEach(m=>{if(m.cat===old)m.cat=x});persist();renderRows()}}
 function removeCategory(i){if(confirm('공정을 삭제할까요? 기존 견적 내역은 유지됩니다.')){db.categories.splice(i,1);persist();renderRows()}}
 function addMaterial(){let cat=prompt('공정명',db.categories[0]||'기타');if(cat===null)return;let name=prompt('자재명');if(!name)return;let spec=prompt('규격','');let unit=prompt('단위','개')||'개';let cost=Number(prompt('매입 단가(원)','0'));let vendor=prompt('거래처','')||'';db.materials.push({cat,name,spec,unit,cost,vendor});persist()}
 function editMaterial(i){let m=db.materials[i];let name=prompt('자재명',m.name);if(name===null)return;m.name=name;m.spec=prompt('규격',m.spec)??m.spec;m.unit=prompt('단위',m.unit)??m.unit;m.cost=Number(prompt('매입 단가',m.cost))||0;m.vendor=prompt('거래처',m.vendor)??m.vendor;persist()}
 function removeMaterial(i){if(confirm('자재를 삭제할까요?')){db.materials.splice(i,1);persist()}}
 function addCustomer(){let name=prompt('고객명');if(!name)return;db.customers.push({name,phone:prompt('연락처','')||'',site:prompt('현장명','')||'',address:prompt('주소','')||''});persist()}
 function editCustomer(i){let c=db.customers[i];c.name=prompt('고객명',c.name)??c.name;c.phone=prompt('연락처',c.phone)??c.phone;c.site=prompt('현장명',c.site)??c.site;c.address=prompt('주소',c.address)??c.address;persist()}
-function blankRow(){return {cat:db.categories[0]||'기타',name:'',spec:'',unit:'식',qty:1,mat:0,labor:0,other:0}}
-function newEstimate(){currentId=null;rows=[blankRow()];set('qNo',new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+String(db.estimates.length+1).padStart(3,'0'));set('qDate',new Date().toISOString().slice(0,10));['qCustomer','qPhone','qSite','qAddress','qPeriod','qValidity','qMemo'].forEach(x=>set(x,''));set('overheadRate',5);set('profitMode','markup');set('profitRate',12);set('vatMode','separate');estimateHeading.textContent='신규 견적서';renderRows();showPage('estimate')}
+function blankRow(){return {cat:db.categories[0]||'기타',name:'',spec:'',area:'',unit:'식',qty:1,mat:0,labor:0,other:0}}
+function newEstimate(){currentId=null;rows=[blankRow()];set('qNo',nextNo());set('qDate',new Date().toISOString().slice(0,10));['qCustomer','qPhone','qSite','qAddress','qPeriod','qValidity','qMemo'].forEach(x=>set(x,''));set('overheadRate',5);set('profitMode','markup');set('profitRate',12);set('vatMode','separate');estimateHeading.textContent='신규 견적서';renderRows();showPage('estimate')}
 function addRow(){rows.push(blankRow());renderRows()}
-function addCategoryBlock(){let c=prompt('추가할 공정을 선택하거나 새 공정명을 입력하세요.',db.categories.join(', '));if(!c)return;if(!db.categories.includes(c)){db.categories.push(c);persist()}rows.push({...blankRow(),cat:c});renderRows()}
+function addCategoryBlock(){let c=prompt('추가할 공정을 선택하거나 새 공정명을 입력하세요.',db.categories[0]||'');if(!c||!c.trim())return;c=c.trim();if(!db.categories.includes(c)){db.categories.push(c);persist()}rows.push({...blankRow(),cat:c});renderRows()}
 function renderRows(){lineItems.innerHTML=rows.map((r,i)=>`<tr>
 <td><select onchange="rows[${i}].cat=this.value">
 ${[...new Set([...db.categories,r.cat])].map(c=>`<option ${c===r.cat?'selected':''}>${esc(c)}</option>`).join('')}
@@ -169,7 +172,8 @@ value="${r.labor}"
 onchange="rows[${i}].labor=+this.value;renderRows()"></td>
 
 <td class="num" id="rowtotal${i}">
-${money((r.mat+r.labor+r.other)*r.qty)}
+${money(rowCost(r))}
+<button class="small no-print" onclick="chooseMaterial(${i})">자재</button>
 <button class="small danger no-print"
 onclick="rows.splice(${i},1);renderRows()">×</button>
 </td>
@@ -177,7 +181,8 @@ onclick="rows.splice(${i},1);renderRows()">×</button>
 </tr>`).join('');
 calculate();
 }
-function chooseMaterial(i){let options=db.materials.map((m,n)=>`${n}: ${m.cat} / ${m.name} (${m.unit}) - ${m.cost.toLocaleString()}원`).join('\n');if(!options){notice('먼저 자재를 등록하세요.');return}let n=Number(prompt('불러올 자재 번호를 입력하세요.\n'+options));let m=db.materials[n];if(!m)return;rows[i].cat=m.cat;rows[i].name=m.name;rows[i].spec=m.spec;rows[i].unit=m.unit;rows[i].mat=m.cost;renderRows()}
+function chooseMaterial(i){let options=db.materials.map((m,n)=>`${n}: ${m.cat} / ${m.name} (${m.unit}) - ${m.cost.toLocaleString()}원`).join('\n');if(!options){notice('먼저 자재를 등록하세요.');return}let choice=prompt('불러올 자재 번호를 입력하세요.\n'+options);if(choice===null||!choice.trim())return;let n=Number(choice);let m=db.materials[n];if(!m)return;rows[i].cat=m.cat;rows[i].name=m.name;rows[i].spec=m.spec;rows[i].unit=m.unit;rows[i].mat=m.cost;renderRows()}
+function rowCost(r){return (Number(r.qty)||0)*((Number(r.mat)||0)+(Number(r.labor)||0)+(Number(r.other)||0))}
 function calculate(){
 let cost=rows.reduce((s,r)=>s+(Number(r.qty)||0)*((Number(r.mat)||0)+(Number(r.labor)||0)+(Number(r.other)||0)),0);
 let overhead=cost*(Number(val('overheadRate'))||0)/100, base=cost+overhead, rate=(Number(val('profitRate'))||0)/100;
@@ -188,13 +193,13 @@ totals.innerHTML=`<div class="totalrow"><span>자재·노무·기타 실행 원�
 return {cost,overhead,profit,supply,vat,final,margin}
 }
 function snapshot(){let t=calculate();return {id:currentId||crypto.randomUUID(),no:val('qNo'),date:val('qDate'),customer:val('qCustomer'),phone:val('qPhone'),site:val('qSite'),address:val('qAddress'),period:val('qPeriod'),validity:val('qValidity'),memo:val('qMemo'),overheadRate:+val('overheadRate'),profitMode:val('profitMode'),profitRate:+val('profitRate'),vatMode:val('vatMode'),rows:JSON.parse(JSON.stringify(rows)),...t}}
-function saveEstimate(){let e=snapshot();if(!e.no){notice('견적 번호를 입력하세요.');return}let i=db.estimates.findIndex(x=>x.id===e.id);if(i>=0)db.estimates[i]=e;else db.estimates.push(e);currentId=e.id;persist();notice('견적서를 저장했습니다.')}
+function saveEstimate(){let e=snapshot();if(!e.no){notice('견적 번호를 입력하세요.');return}let i=db.estimates.findIndex(x=>x.id===e.id);if(db.estimates.some(x=>x.id!==e.id&&x.no===e.no)){notice('이미 사용된 견적 번호입니다.');return}if(i>=0)db.estimates[i]=e;else db.estimates.push(e);const m=e.no.match(/^(\d{4})-(\d+)$/);if(m){db.sequences??={};db.sequences[m[1]]=Math.max(Number(db.sequences[m[1]])||0,Number(m[2]));}currentId=e.id;persist();notice('견적서를 저장했습니다.')}
 function loadEstimate(id){let e=db.estimates.find(x=>x.id===id);if(!e)return;currentId=e.id;set('qNo',e.no);set('qDate',e.date);set('qCustomer',e.customer);set('qPhone',e.phone);set('qSite',e.site);set('qAddress',e.address);set('qPeriod',e.period);set('qValidity',e.validity);set('qMemo',e.memo);set('overheadRate',e.overheadRate);set('profitMode',e.profitMode);set('profitRate',e.profitRate);set('vatMode',e.vatMode);rows=JSON.parse(JSON.stringify(e.rows));estimateHeading.textContent='견적서 수정';renderRows();showPage('estimate')}
-function duplicateCurrent(){let old=snapshot();currentId=null;set('qNo',old.no+'-복사');estimateHeading.textContent='견적서 복사본';notice('복사본입니다. 저장하면 새 견적서로 등록됩니다.')}
+function duplicateCurrent(){let old=snapshot();currentId=null;set('qNo',nextNo());estimateHeading.textContent='견적서 복사본';notice('복사본입니다. 저장하면 새 견적서로 등록됩니다.')}
 function duplicateSaved(id){let e=db.estimates.find(x=>x.id===id);if(!e)return;loadEstimate(id);duplicateCurrent()}
 function deleteEstimate(id){if(confirm('이 견적서를 삭제할까요?')){db.estimates=db.estimates.filter(x=>x.id!==id);persist()}}
 function printQuote(){if(!rows.length){notice('견적 품목을 추가하세요.');return}printCompany.textContent='';printMemo.textContent=val('qMemo');window.print()}
-function exportCSV(){let e=snapshot();let lines=[['견적번호',e.no],['고객명',e.customer],['현장명',e.site],[],['공정','품목','규격','단위','수량','자재원가','노무원가','기타원가','합계']];e.rows.forEach(r=>lines.push([r.cat,r.name,r.spec,r.unit,r.qty,r.mat,r.labor,r.other,(r.mat+r.labor+r.other)*r.qty]));lines.push([],['실행원가',e.cost],['일반관리비',e.overhead],['이윤',e.profit],['공급가액',e.supply],['부가세',e.vat],['최종금액',e.final]);let csv='\uFEFF'+lines.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=(e.no||'견적서')+'.csv';a.click();URL.revokeObjectURL(a.href)}
+function exportCSV(){let e=snapshot();let lines=[['견적번호',e.no],['고객명',e.customer],['현장명',e.site],[],['공정','헤베','단위','수량','자재원가','노무원가','원가합계']];e.rows.forEach(r=>lines.push([r.cat,r.area,r.unit,r.qty,r.mat,r.labor,rowCost(r)]));lines.push([],['실행원가',e.cost],['일반관리비',e.overhead],['이윤',e.profit],['공급가액',e.supply],['부가세',e.vat],['최종금액',e.final]);let csv='\uFEFF'+lines.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=(e.no||'견적서')+'.csv';a.click();URL.revokeObjectURL(a.href)}
 // Inline data backup / restore
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='interior-master-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(){let inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=()=>{let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);persist();notice('백업을 복원했습니다.')}catch(e){notice('파일 형식이 올바르지 않습니다.')}};r.readAsText(f)};inp.click()}
@@ -202,4 +207,3 @@ renderAll();newEstimate();
 </script>
 </body></html>
 <!-- Netlify 자동 배포 테스트 -->
-~
