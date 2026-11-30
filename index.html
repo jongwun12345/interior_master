@@ -11,7 +11,7 @@ header{background:#111c33;color:#fff;padding:18px 24px;display:flex;align-items:
 .brand{font-size:19px;font-weight:800;letter-spacing:.3px}.brand small{display:block;font-size:11px;color:#b9c4d8;font-weight:400;letter-spacing:0}
 header .tag{font-size:11px;background:#263a61;padding:5px 9px;border-radius:20px;color:#dce6ff}
 .shell{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:220px 1fr;gap:18px}
-nav .submenu{padding-left:10px}nav .submenu button{font-size:13px;padding:9px 10px}nav .menu-parent{font-weight:800}
+nav .submenu{padding-left:10px}nav .submenu button{font-size:13px;padding:9px 10px}nav .menu-parent{font-weight:800;display:flex;align-items:center;justify-content:space-between}.menu-arrow{font-size:18px;line-height:1;transition:transform .15s}nav .menu-parent[aria-expanded="true"] .menu-arrow{transform:rotate(180deg)}
 nav,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px}
 nav{padding:10px;height:max-content;position:sticky;top:12px}nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:8px;color:#455168;cursor:pointer;font-weight:600}nav button.active,nav button:hover{background:var(--soft);color:var(--primary)}
 main{min-width:0}.page{display:none}.page.active{display:block}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 16px;flex-wrap:wrap}h1{font-size:23px;margin:0}h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;margin-top:5px}
@@ -42,8 +42,8 @@ onclick="window.location.reload()"
 title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 견적 · 실행 원가 관리</small></div><span class="tag">초기 버전 · 이 브라우저에 데이터 저장</span></header>
 <div class="shell">
 <nav class="no-print">
-<button class="active menu-parent" type="button" aria-expanded="true" onclick="toggleSubmenu(this)">▤ 견적&계약관리</button>
-<div class="submenu">
+<button class="active menu-parent" type="button" aria-expanded="false" onclick="toggleSubmenu(this)">▤ 견적&계약관리 <span class="menu-arrow" aria-hidden="true">⌄</span></button>
+<div class="submenu hidden">
 <button class="active" data-page="estimates">견적관리</button>
 <button data-page="estimate-samples" onclick="showComingSoon('견적서샘플')">견적서샘플</button>
 <button data-page="contracts" onclick="showComingSoon('계약관리')">계약관리</button>
