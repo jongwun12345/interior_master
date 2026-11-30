@@ -349,19 +349,21 @@ renderAll();newEstimate();
 
 })();
 </script>
-<!-- 미니멀 디자인 시작 -->
+<!-- 전문 ERP 디자인 시작 -->
 <style>
 
 :root {
-    --bg: #f5f6f8;
+    --bg: #f0f4f9;
     --card: #ffffff;
-    --ink: #252b36;
-    --muted: #7c8594;
-    --line: #e3e6eb;
-    --primary: #34465f;
-    --soft: #edf1f6;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #dbe3ee;
+    --primary: #2563b9;
+    --soft: #eaf1fb;
     --green: #16805d;
     --red: #dc4545;
+    --navy: #142b4b;
+    --sidebar: #1b3557;
 }
 
 * {
@@ -379,31 +381,38 @@ body {
 /* 상단 헤더 */
 
 header {
-    background: var(--card);
-    color: var(--ink);
-    border-bottom: 1px solid var(--line);
+    background: var(--navy);
+    color: #ffffff;
     padding: 20px 28px;
+    border-bottom: 3px solid #3268b5;
 }
 
 .brand {
-    color: var(--ink);
-    font-size: 23px;
+    color: #ffffff;
+    font-size: 24px;
     font-weight: 800;
     letter-spacing: -1px;
 }
 
 .brand small {
     display: block;
-    color: var(--muted);
+    color: #aabedb;
     font-size: 10px;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     margin-top: 6px;
 }
 
 header .tag {
-    background: var(--soft);
-    color: var(--muted);
-    border: 1px solid var(--line);
+    background: #29466d;
+    color: #d1ddef;
+    border: 1px solid #49658a;
+    border-radius: 6px;
+}
+
+header button {
+    background: #29466d;
+    color: #ffffff;
+    border: 1px solid #49658a;
     border-radius: 6px;
 }
 
@@ -412,53 +421,52 @@ header .tag {
 .shell {
     max-width: 1920px;
     grid-template-columns: 230px minmax(0,1fr);
-    gap: 22px;
-    padding: 22px;
+    gap: 20px;
+    padding: 20px;
 }
 
 /* 왼쪽 사이드바 */
 
 nav {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    background: var(--sidebar);
+    border: 1px solid #29466d;
+    border-radius: 10px;
     padding: 12px;
-    min-height: 78vh;
+    min-height: 80vh;
     align-self: start;
 }
 
 nav::before {
-    content: "WORKSPACE";
+    content: "MAIN MENU";
     display: block;
-    color: var(--muted);
-    font-size: 10px;
+    color: #8fa9ca;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
-    padding: 18px 12px;
+    padding: 20px 12px;
 }
 
 nav button {
     background: transparent;
-    color: var(--muted);
+    color: #d1ddef;
     border: 1px solid transparent;
-    border-radius: 8px;
-    padding: 14px 12px;
-    margin-bottom: 4px;
+    border-radius: 6px;
+    padding: 15px 12px;
+    margin-bottom: 5px;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     transition: background .2s, color .2s;
 }
 
 nav button:hover {
-    background: var(--soft);
-    color: var(--ink);
+    background: #294b75;
+    color: #ffffff;
 }
 
 nav button.active {
-    background: var(--soft);
-    color: var(--primary);
-    font-weight: 700;
-    box-shadow: inset 3px 0 var(--primary);
+    background: #3268b5;
+    color: #ffffff;
+    box-shadow: inset 3px 0 #8cb9ff;
 }
 
 /* 대시보드 및 카드 */
@@ -466,8 +474,8 @@ nav button.active {
 .panel, .stat {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #00000004;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000006;
 }
 
 .panel {
@@ -475,14 +483,14 @@ nav button.active {
 }
 
 .stat {
-    padding: 24px;
+    padding: 22px;
+    border-top: 3px solid #3979d1;
 }
 
 .stat strong {
     color: var(--ink);
     font-size: 30px;
     font-weight: 800;
-    letter-spacing: -1px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -500,7 +508,7 @@ h1 {
 
 h2 {
     color: var(--ink);
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
 }
 
@@ -510,7 +518,7 @@ button {
     background: var(--card);
     color: var(--ink);
     border: 1px solid var(--line);
-    border-radius: 7px;
+    border-radius: 6px;
     transition: background .2s, color .2s;
 }
 
@@ -532,21 +540,26 @@ button.danger {
     color: var(--red);
 }
 
-/* 견적서 입력창 */
+header button:hover {
+    background: #365d8d;
+    color: #ffffff;
+}
+
+/* 견적 입력창 */
 
 input, select, textarea {
     background: var(--card);
     color: var(--ink);
     border: 1px solid var(--line);
-    border-radius: 7px;
+    border-radius: 6px;
     font-size: 14px;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid #8da5c455;
-    border-color: #8da5c4;
+    outline: 2px solid #3979d144;
+    border-color: #3979d1;
 }
 
 input::placeholder,
@@ -556,8 +569,8 @@ textarea::placeholder {
 
 .field label {
     color: var(--muted);
-    font-weight: 600;
     font-size: 12px;
+    font-weight: 700;
 }
 
 /* 공정별 견적 테이블 */
@@ -593,34 +606,34 @@ tbody tr:hover {
 
 .totalrow.final {
     color: var(--primary);
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 800;
-    border-top: 2px solid var(--line);
+    border-top: 2px solid var(--primary);
     margin-top: 12px;
 }
 
-/* 화면 모드 전환 버튼 */
+/* 화면 모드 버튼 */
 
-#minimal-theme-btn {
-    background: var(--soft);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 8px;
+#erp-theme-btn {
+    background: #29466d;
+    color: #ffffff;
+    border: 1px solid #49658a;
+    border-radius: 6px;
     padding: 9px 14px;
     cursor: pointer;
     margin-left: 8px;
 }
 
-/* 로그인 화면 디자인 */
+/* 로그인 화면 */
 
 #im-login {
-    background: #edf0f4 !important;
+    background: #142b4b !important;
 }
 
 #im-login > div {
     background: var(--card) !important;
     border: 1px solid var(--line);
-    box-shadow: 0 10px 40px #0000000d !important;
+    box-shadow: 0 15px 50px #00000030 !important;
 }
 
 #im-login h2,
@@ -641,29 +654,27 @@ tbody tr:hover {
 
 /* 다크 모드 */
 
-html[data-minimal-theme="dark"] {
-    --bg: #15171b;
-    --card: #202329;
-    --ink: #e8ebf0;
-    --muted: #9da5b2;
-    --line: #363b44;
-    --primary: #5578bb;
-    --soft: #2b3039;
-    --green: #5cc99b;
+html[data-erp-theme="dark"] {
+    --bg: #101827;
+    --card: #1d293b;
+    --ink: #e5edf8;
+    --muted: #9aacc4;
+    --line: #34445b;
+    --primary: #3979d1;
+    --soft: #293b55;
+    --green: #65cda0;
     --red: #ff8585;
+    --navy: #101e32;
+    --sidebar: #172b45;
     color-scheme: dark;
 }
 
-html[data-minimal-theme="dark"] #im-login {
-    background: #15171b !important;
-}
-
-html[data-minimal-theme="dark"] .panel,
-html[data-minimal-theme="dark"] .stat {
+html[data-erp-theme="dark"] .panel,
+html[data-erp-theme="dark"] .stat {
     box-shadow: none;
 }
 
-/* 모바일 및 태블릿 대응 */
+/* 모바일 및 태블릿 */
 
 @media (max-width: 900px) {
 
@@ -702,11 +713,11 @@ html[data-minimal-theme="dark"] .stat {
     }
 }
 
-/* 인쇄 및 PDF 출력 */
+/* PDF 및 인쇄 */
 
 @media print {
 
-    html[data-minimal-theme],
+    html[data-erp-theme],
     html {
         --bg: #ffffff;
         --card: #ffffff;
@@ -726,9 +737,10 @@ html[data-minimal-theme="dark"] .stat {
     .panel {
         box-shadow: none;
         border: 0;
+        padding: 5px;
     }
 
-    #minimal-theme-btn {
+    #erp-theme-btn {
         display: none !important;
     }
 }
@@ -738,15 +750,15 @@ html[data-minimal-theme="dark"] .stat {
 <script>
 (function () {
 
-    const THEME_KEY = "interior_minimal_theme";
+    const THEME_KEY = "interior_erp_theme";
     const COMPANY_NAME = "종운은아 인테리어하우스";
 
-    // 브라우저 탭 이름 변경
+    // 브라우저 탭 이름
 
     document.title =
-        COMPANY_NAME + " | 견적 관리";
+        COMPANY_NAME + " | 견적 관리 시스템";
 
-    // 상단 프로그램 이름 변경
+    // 상단 프로그램 이름
 
     const brand = document.querySelector(".brand");
 
@@ -765,11 +777,11 @@ html[data-minimal-theme="dark"] .stat {
 
         if (small) {
             small.textContent =
-                "INTERIOR & CONSTRUCTION";
+                "INTERIOR ESTIMATE MANAGEMENT SYSTEM";
         }
     }
 
-    // 로그인 화면 이름 변경
+    // 로그인 화면 이름
 
     const loginScreen =
         document.getElementById("im-login");
@@ -789,16 +801,14 @@ html[data-minimal-theme="dark"] .stat {
     const themeButton =
         document.createElement("button");
 
-    themeButton.id = "minimal-theme-btn";
+    themeButton.id = "erp-theme-btn";
     themeButton.type = "button";
     themeButton.title = "화면 모드 변경";
-
-    // 라이트 및 다크 모드 적용
 
     function applyTheme(theme) {
 
         document.documentElement.setAttribute(
-            "data-minimal-theme", theme
+            "data-erp-theme", theme
         );
 
         localStorage.setItem(THEME_KEY, theme);
@@ -813,7 +823,7 @@ html[data-minimal-theme="dark"] .stat {
 
         const current =
             document.documentElement.getAttribute(
-                "data-minimal-theme"
+                "data-erp-theme"
             );
 
         applyTheme(
@@ -827,7 +837,7 @@ html[data-minimal-theme="dark"] .stat {
         header.appendChild(themeButton);
     }
 
-    // 마지막으로 사용한 화면 모드 기억
+    // 마지막 화면 모드 기억
 
     applyTheme(
         localStorage.getItem(THEME_KEY) || "light"
@@ -835,7 +845,7 @@ html[data-minimal-theme="dark"] .stat {
 
 })();
 </script>
-<!-- 미니멀 디자인 끝 -->
+<!-- 전문 ERP 디자인 끝 -->
 
 </body></html>
 <!-- Netlify 자동 배포 테스트 -->
