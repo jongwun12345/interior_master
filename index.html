@@ -85,7 +85,7 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <div class="field"><label>견적명</label><input id="qName" placeholder="예: 아파트 전체 인테리어"></div>
 <div class="field"><label>연락처</label><input id="qPhone" placeholder="연락처"></div>
 <div class="field"><label>이메일</label><input id="qEmail" type="email" placeholder="이메일"></div>
-<div class="field field-wide"><label>주소</label><div class="address-search-row"><input id="qAddress" placeholder="기본주소"><button type="button" onclick="searchAddress()">주소검색</button></div><input id="qAddressDetail" placeholder="상세주소"></div>
+<div class="field field-wide"><label>주소</label><div class="address-search-row"><input id="qAddress" placeholder="기본주소"><button type="button" title="주소정보누리집에서 전국 도로명주소 검색" onclick="searchAddress()">주소검색</button></div><input id="qAddressDetail" placeholder="상세주소"></div>
 <div class="field"><label>현장명</label><input id="qSite" placeholder="현장명"></div>
 <div class="field"><label>건물유형</label><select id="qBuilding"><option>주택</option><option>아파트</option><option>상가</option><option>기타</option></select></div>
 <div class="field"><label>면적 (m²)</label><input id="qArea" type="number" min="0" placeholder="0"></div>
@@ -174,7 +174,7 @@ function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.t
 function toggleSubmenu(button){const submenu=button.nextElementSibling;const expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));submenu.classList.toggle('hidden',expanded)}
 function selectEstimateTab(name,button){document.querySelectorAll('.estimate-tabs button').forEach(x=>x.classList.remove('active'));button.classList.add('active');const names=['basic','details','extra','settings','preview'];names.forEach(x=>document.getElementById('estimate-'+x)?.classList.toggle('estimate-section-hidden',x!==name));document.getElementById('estimate-'+name)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function searchFloorplan(){window.open('https://new.land.naver.com/','_blank','noopener');}
-function searchAddress(){const query=val('qAddress')||val('qSite')||'';window.open('https://map.naver.com/p/search/'+encodeURIComponent(query),'_blank','noopener');}
+function searchAddress(){window.open('https://www.juso.go.kr/','_blank','noopener');}
 function showComingSoon(name){notice(name+' 기능은 준비 중입니다.')}
 function renderAll(){renderDashboard();renderEstimates();renderMaterials();renderCategories();renderCustomers();customerOptions()}
 function renderDashboard(){statQuotes.textContent=db.estimates.length+'건';statMaterials.textContent=db.materials.length+'개';statCustomers.textContent=db.customers.length+'명';statCategories.textContent=db.categories.length+'개';let a=[...db.estimates].reverse().slice(0,5);recentList.innerHTML=a.length?a.map(e=>`<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${esc(e.no)}</b> · ${esc(e.customer)}<div class="muted">${esc(e.site)} · ${esc(e.date)}</div></div><b>${money(e.final)}</b></div>`).join(''):'아직 저장된 견적서가 없습니다.'}
