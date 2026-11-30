@@ -22,6 +22,7 @@ input,select,textarea{width:100%;border:1px solid #d8deea;border-radius:8px;padd
 .field{display:flex;flex-direction:column;gap:5px;min-width:120px;flex:1}.field label{font-size:12px;color:#566176;font-weight:700}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
 table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:#5c687d;background:#f8f9fc}td input,td select{padding:7px;min-width:70px}td.num,th.num{text-align:right}.tablewrap{overflow:auto}
 .estimate-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.estimate-filter input{width:150px}.estimate-filter input[type=search]{width:240px}.estimate-filter button{min-width:70px}.estimate-list-table{min-width:980px}.estimate-list-table th,.estimate-list-table td{white-space:nowrap}.estimate-list-table td:last-child{width:160px}
+.basic-info-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:18px}.basic-info-main{border-right:1px solid var(--line);padding-right:18px}.basic-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.basic-form .field-wide{grid-column:1/-1}.basic-form .field-wide input+input{margin-top:7px}.floorplan-box{border:1px solid var(--line);border-radius:10px;padding:16px;min-height:330px}.floorplan-empty{height:220px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--bg);border-radius:8px;margin:10px 0 14px}@media(max-width:800px){.basic-info-layout{grid-template-columns:1fr}.basic-info-main{border-right:0;padding-right:0}.basic-form{grid-template-columns:1fr}}
 .totalbox{margin-left:auto;max-width:440px}.totalrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}.totalrow.final{font-size:19px;font-weight:800;border:0;padding-top:13px}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2ff;color:#2457d6;font-size:11px}
 .hidden{display:none!important}.empty{padding:28px;text-align:center;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:7px}.actions{display:flex;gap:7px;flex-wrap:wrap}
 #notice{position:fixed;bottom:18px;right:18px;background:#172033;color:#fff;padding:11px 15px;border-radius:9px;display:none;z-index:20}
@@ -77,19 +78,23 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <div class="estimate-tabs no-print"><button onclick="document.getElementById('estimate-basic').scrollIntoView({behavior:'smooth'})">기본정보</button><button onclick="document.getElementById('estimate-details').scrollIntoView({behavior:'smooth'})">상세견적</button><button onclick="document.getElementById('estimate-extra').scrollIntoView({behavior:'smooth'})">추가내용</button><button onclick="document.getElementById('estimate-settings').scrollIntoView({behavior:'smooth'})">기타설정</button><button onclick="document.getElementById('estimate-preview').scrollIntoView({behavior:'smooth'})">견적서미리보기</button></div>
 <div class="panel" id="estimate-basic">
 <div class="print-header"><h2>인테리어 공사 견적서</h2><p id="printCompany"></p></div>
-<h2>기본 정보</h2>
-<div class="formgrid">
-<div class="field"><label>견적 번호</label><input id="qNo" placeholder="자동 생성"></div>
-<div class="field"><label>견적명</label><input id="qName" placeholder="예: 아파트 전체 인테리어"></div>
-<div class="field"><label>작성자</label><input id="qAuthor" placeholder="작성자" value="관리자"></div>
-<div class="field"><label>작성일</label><input id="qDate" type="date"></div>
+<div class="basic-info-layout"><div class="basic-info-main"><h2>개인정보</h2>
+<div class="basic-form">
 <div class="field"><label>고객명</label><input id="qCustomer" list="customerOptions" placeholder="고객명"></div>
+<div class="field"><label>견적명</label><input id="qName" placeholder="예: 아파트 전체 인테리어"></div>
 <div class="field"><label>연락처</label><input id="qPhone" placeholder="연락처"></div>
-<div class="field"><label>현장명</label><input id="qSite" placeholder="예: ○○아파트 101동"></div>
-<div class="field"><label>현장 주소</label><input id="qAddress" placeholder="주소"></div>
-<div class="field"><label>공사 기간</label><input id="qPeriod" placeholder="예: 2026.12.01~12.30"></div>
-<div class="field"><label>견적 유효기간</label><input id="qValidity" placeholder="예: 발행일로부터 15일"></div>
-</div><datalist id="customerOptions"></datalist>
+<div class="field"><label>이메일</label><input id="qEmail" type="email" placeholder="이메일"></div>
+<div class="field field-wide"><label>주소</label><input id="qAddress" placeholder="기본주소"><input id="qAddressDetail" placeholder="상세주소"></div>
+<div class="field"><label>현장명</label><input id="qSite" placeholder="현장명"></div>
+<div class="field"><label>건물유형</label><select id="qBuilding"><option>주택</option><option>아파트</option><option>상가</option><option>기타</option></select></div>
+<div class="field"><label>면적 (m²)</label><input id="qArea" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>견적일자</label><input id="qDate" type="date"></div>
+<div class="field"><label>유효기간</label><input id="qValidity" placeholder="예: 발행일로부터 15일"></div>
+<div class="field"><label>공사기간</label><input id="qPeriod" placeholder="예: 2026.12.01~12.30"></div>
+<div class="field"><label>견적 번호</label><input id="qNo" placeholder="자동 생성"></div>
+<div class="field"><label>작성자</label><input id="qAuthor" placeholder="작성자" value="관리자"></div>
+</div><datalist id="customerOptions"></datalist></div>
+<aside class="floorplan-box"><h2>평면도</h2><div class="floorplan-empty">등록된 평면도가 없습니다.</div><div class="actions"><button type="button" onclick="notice('평면도 업로드 기능은 준비 중입니다.')">평면도 직접 업로드</button><button type="button" onclick="notice('평면도 검색 기능은 준비 중입니다.')">평면도 검색</button></div></aside></div>
 </div>
 <div class="panel" id="estimate-details">
 <div class="between"><h2>공정별 견적 내역</h2><div class="actions no-print"><button onclick="addRow()">＋ 품목 추가</button><button onclick="addCategoryBlock()">＋ 공정 선택 추가</button></div></div>
@@ -184,7 +189,7 @@ function removeMaterial(i){if(confirm('자재를 삭제할까요?')){db.material
 function addCustomer(){let name=prompt('고객명');if(!name)return;db.customers.push({name,phone:prompt('연락처','')||'',site:prompt('현장명','')||'',address:prompt('주소','')||''});persist()}
 function editCustomer(i){let c=db.customers[i];c.name=prompt('고객명',c.name)??c.name;c.phone=prompt('연락처',c.phone)??c.phone;c.site=prompt('현장명',c.site)??c.site;c.address=prompt('주소',c.address)??c.address;persist()}
 function blankRow(){return {cat:db.categories[0]||'기타',name:'',spec:'',note:'',unit:'식',qty:1,amount:0,mat:0,labor:0,other:0}}
-function newEstimate(){currentId=null;rows=[blankRow()];set('qNo',nextNo());set('qDate',new Date().toISOString().slice(0,10));set('qName','');set('qAuthor','관리자');['qCustomer','qPhone','qSite','qAddress','qPeriod','qValidity','qMemo'].forEach(x=>set(x,''));set('overheadRate',5);set('profitMode','markup');set('profitRate',12);set('vatMode','separate');estimateHeading.textContent='신규 견적서';renderRows();showPage('estimate')}
+function newEstimate(){currentId=null;rows=[blankRow()];set('qNo',nextNo());set('qDate',new Date().toISOString().slice(0,10));set('qName','');set('qAuthor','관리자');['qCustomer','qPhone','qEmail','qSite','qAddress','qAddressDetail','qPeriod','qValidity','qMemo'].forEach(x=>set(x,''));set('qBuilding','주택');set('qArea','');set('overheadRate',5);set('profitMode','markup');set('profitRate',12);set('vatMode','separate');estimateHeading.textContent='신규 견적서';renderRows();showPage('estimate')}
 function addRow(){rows.push(blankRow());renderRows()}
 function addCategoryBlock(){let c=prompt('추가할 공정을 선택하거나 새 공정명을 입력하세요.',db.categories[0]||'');if(!c||!c.trim())return;c=c.trim();if(!db.categories.includes(c)){db.categories.push(c);persist()}rows.push({...blankRow(),cat:c});openDetails(rows.length-1)}
 const detailDefaults={'철거':['철거 인건비','보양 자재','폐기물 처리','폐기물 운반','장비 사용료'],'목공':['목공 인건비','목재 및 합판','부자재'],'설비':['설비 인건비','배관 자재','장비 사용료'],'전기':['전기 인건비','전선 및 부자재'],'타일':['타일 인건비','타일 자재','부자재']};
@@ -205,9 +210,9 @@ let margin=final?profit/supply*100:0;
 totals.innerHTML=`<div class="totalrow"><span>자재·노무·기타 실행 원가</span><b>${money(cost)}</b></div><div class="totalrow"><span>일반관리비</span><b>${money(overhead)}</b></div><div class="totalrow"><span>이윤</span><b>${money(profit)}</b></div><div class="totalrow"><span>공급가액</span><b>${money(supply)}</b></div><div class="totalrow"><span>부가세 ${val('vatMode')==='none'?'미적용':val('vatMode')==='included'?'포함':'10%'}</span><b>${money(vat)}</b></div><div class="totalrow final"><span>최종 견적금액</span><span>${money(final)}</span></div><div class="totalrow"><span>실행 원가 기준 예상 이익률(공급가액 대비)</span><b>${margin.toFixed(1)}%</b></div>`;
 return {cost,overhead,profit,supply,vat,final,margin}
 }
-function snapshot(){let t=calculate();return {id:currentId||crypto.randomUUID(),no:val('qNo'),name:val('qName'),author:val('qAuthor'),date:val('qDate'),customer:val('qCustomer'),phone:val('qPhone'),site:val('qSite'),address:val('qAddress'),period:val('qPeriod'),validity:val('qValidity'),memo:val('qMemo'),contractStatus:(db.estimates.find(x=>x.id===currentId)||{}).contractStatus||'미계약',overheadRate:+val('overheadRate'),profitMode:val('profitMode'),profitRate:+val('profitRate'),vatMode:val('vatMode'),rows:JSON.parse(JSON.stringify(rows)),...t}}
+function snapshot(){let t=calculate();return {id:currentId||crypto.randomUUID(),no:val('qNo'),name:val('qName'),author:val('qAuthor'),date:val('qDate'),customer:val('qCustomer'),phone:val('qPhone'),email:val('qEmail'),site:val('qSite'),address:val('qAddress'),addressDetail:val('qAddressDetail'),building:val('qBuilding'),area:val('qArea'),period:val('qPeriod'),validity:val('qValidity'),memo:val('qMemo'),contractStatus:(db.estimates.find(x=>x.id===currentId)||{}).contractStatus||'미계약',overheadRate:+val('overheadRate'),profitMode:val('profitMode'),profitRate:+val('profitRate'),vatMode:val('vatMode'),rows:JSON.parse(JSON.stringify(rows)),...t}}
 function saveEstimate(){let e=snapshot();if(!e.no){notice('견적 번호를 입력하세요.');return}let i=db.estimates.findIndex(x=>x.id===e.id);if(db.estimates.some(x=>x.id!==e.id&&x.no===e.no)){notice('이미 사용된 견적 번호입니다.');return}if(i>=0)db.estimates[i]=e;else db.estimates.push(e);const m=e.no.match(/^(\d{4})-(\d+)$/);if(m){db.sequences??={};db.sequences[m[1]]=Math.max(Number(db.sequences[m[1]])||0,Number(m[2]));}currentId=e.id;persist();notice('견적서를 저장했습니다.')}
-function loadEstimate(id){let e=db.estimates.find(x=>x.id===id);if(!e)return;currentId=e.id;set('qNo',e.no);set('qName',e.name);set('qAuthor',e.author||'관리자');set('qDate',e.date);set('qCustomer',e.customer);set('qPhone',e.phone);set('qSite',e.site);set('qAddress',e.address);set('qPeriod',e.period);set('qValidity',e.validity);set('qMemo',e.memo);set('overheadRate',e.overheadRate);set('profitMode',e.profitMode);set('profitRate',e.profitRate);set('vatMode',e.vatMode);rows=JSON.parse(JSON.stringify(e.rows));estimateHeading.textContent='견적서 수정';renderRows();showPage('estimate')}
+function loadEstimate(id){let e=db.estimates.find(x=>x.id===id);if(!e)return;currentId=e.id;set('qNo',e.no);set('qName',e.name);set('qAuthor',e.author||'관리자');set('qDate',e.date);set('qCustomer',e.customer);set('qPhone',e.phone);set('qEmail',e.email);set('qSite',e.site);set('qAddress',e.address);set('qAddressDetail',e.addressDetail);set('qBuilding',e.building||'주택');set('qArea',e.area);set('qPeriod',e.period);set('qValidity',e.validity);set('qMemo',e.memo);set('overheadRate',e.overheadRate);set('profitMode',e.profitMode);set('profitRate',e.profitRate);set('vatMode',e.vatMode);rows=JSON.parse(JSON.stringify(e.rows));estimateHeading.textContent='견적서 수정';renderRows();showPage('estimate')}
 function duplicateCurrent(){let old=snapshot();currentId=null;set('qNo',nextNo());estimateHeading.textContent='견적서 복사본';notice('복사본입니다. 저장하면 새 견적서로 등록됩니다.')}
 function duplicateSaved(id){let e=db.estimates.find(x=>x.id===id);if(!e)return;loadEstimate(id);duplicateCurrent()}
 function deleteEstimate(id){if(confirm('이 견적서를 삭제할까요?')){db.estimates=db.estimates.filter(x=>x.id!==id);persist()}}
