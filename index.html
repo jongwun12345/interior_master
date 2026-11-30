@@ -11,7 +11,7 @@ header{background:#111c33;color:#fff;padding:18px 24px;display:flex;align-items:
 .brand{font-size:19px;font-weight:800;letter-spacing:.3px}.brand small{display:block;font-size:11px;color:#b9c4d8;font-weight:400;letter-spacing:0}
 header .tag{font-size:11px;background:#263a61;padding:5px 9px;border-radius:20px;color:#dce6ff}
 .shell{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:220px 1fr;gap:18px}
-nav .submenu{padding-left:10px}nav .submenu button{font-size:13px;padding:9px 10px}nav .menu-parent{font-weight:800;display:flex;align-items:center;justify-content:space-between}.menu-arrow{font-size:18px;line-height:1;transition:transform .15s}nav .menu-parent[aria-expanded="true"] .menu-arrow{transform:rotate(180deg)}
+nav .submenu{padding:2px 0 8px 10px}nav .submenu button{font-size:13px;padding:9px 10px}nav .menu-parent{font-weight:800;display:flex;align-items:center;justify-content:space-between}.menu-arrow{font-size:18px;line-height:1;transition:transform .15s}nav .menu-parent[aria-expanded="true"] .menu-arrow{transform:rotate(180deg)}nav .submenu-item{display:flex;align-items:center;gap:4px}nav .submenu-item .submenu-link{flex:1;text-align:left;background:transparent;border:0;padding:8px 9px;font-weight:500}nav .submenu-item .submenu-edit,nav .submenu-item .submenu-delete{padding:4px 6px;font-size:11px}
 nav,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px}
 nav{padding:10px;height:max-content;position:sticky;top:12px}nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:8px;color:#455168;cursor:pointer;font-weight:600}nav button.active,nav button:hover{background:var(--soft);color:var(--primary)}
 main{min-width:0}.page{display:none}.page.active{display:block}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 16px;flex-wrap:wrap}h1{font-size:23px;margin:0}h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;margin-top:5px}
@@ -50,12 +50,18 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <button data-page="completed-sites" onclick="showComingSoon('완공현장')">완공현장</button>
 <button data-page="trash" onclick="showComingSoon('휴지통')">휴지통</button>
 </div>
-<button data-page="materials">▣ 자재&시공관리</button>
-<button data-page="schedule" onclick="showComingSoon('공정일정')">▦ 공정일정</button>
-<button data-page="settlement" onclick="showComingSoon('정산관리')">▤ 정산관리</button>
-<button data-page="portfolio" onclick="showComingSoon('포트폴리오')">▧ 포트폴리오</button>
-<button data-page="checklist" onclick="showComingSoon('체크리스트')">☷ 체크리스트</button>
-<button data-page="partners" onclick="showComingSoon('협력업체')">♙ 협력업체</button>
+<button class="menu-parent" type="button" aria-expanded="false" onclick="toggleSubmenu(this)">▣ 자재&시공관리 <span class="menu-arrow" aria-hidden="true">⌄</span></button>
+<div class="submenu hidden"><div class="submenu-items" id="submenu-items-b"></div><button class="small submenu-add" onclick="addMenuItem('b')">＋ 목록 추가</button></div>
+<button class="menu-parent" type="button" aria-expanded="false" onclick="toggleSubmenu(this)">▦ 공정일정 <span class="menu-arrow" aria-hidden="true">⌄</span></button>
+<div class="submenu hidden"><div class="submenu-items" id="submenu-items-c"></div><button class="small submenu-add" onclick="addMenuItem('c')">＋ 목록 추가</button></div>
+<button class="menu-parent" type="button" aria-expanded="false" onclick="toggleSubmenu(this)">▤ 정산관리 <span class="menu-arrow" aria-hidden="true">⌄</span></button>
+<div class="submenu hidden"><div class="submenu-items" id="submenu-items-d"></div><button class="small submenu-add" onclick="addMenuItem('d')">＋ 목록 추가</button></div>
+<button class="menu-parent" type="button" aria-expanded="false" onclick="toggleSubmenu(this)">▧ 포트폴리오 <span class="menu-arrow" aria-hidden="true">⌄</span></button>
+<div class="submenu hidden"><div class="submenu-items" id="submenu-items-e"></div><button class="small submenu-add" onclick="addMenuItem('e')">＋ 목록 추가</button></div>
+<button class="menu-parent" type="button" aria-expanded="false" onclick="toggleSubmenu(this)">☷ 체크리스트 <span class="menu-arrow" aria-hidden="true">⌄</span></button>
+<div class="submenu hidden"><div class="submenu-items" id="submenu-items-f"></div><button class="small submenu-add" onclick="addMenuItem('f')">＋ 목록 추가</button></div>
+<button class="menu-parent" type="button" aria-expanded="false" onclick="toggleSubmenu(this)">♙ 협력업체 <span class="menu-arrow" aria-hidden="true">⌄</span></button>
+<div class="submenu hidden"><div class="submenu-items" id="submenu-items-g"></div><button class="small submenu-add" onclick="addMenuItem('g')">＋ 목록 추가</button></div>
 </nav>
 <main>
 <section id="page-dashboard" class="page active">
@@ -129,6 +135,16 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 </main></div><div id="notice"></div>
 <script>
 const KEY='interiorMaster_v1';
+const MENU_KEY='interiorMaster_menu_v1';
+const MENU_DEFAULTS={b:[{id:'materials',label:'자재 단가 관리',page:'materials'},{id:'categories',label:'공정 관리',page:'categories'},{id:'customers',label:'고객 및 현장',page:'customers'}],c:[],d:[],e:[],f:[],g:[]};
+let menuItems=loadMenus();
+function loadMenus(){try{const saved=JSON.parse(localStorage.getItem(MENU_KEY));return {...structuredClone(MENU_DEFAULTS),...(saved||{})}}catch(e){return structuredClone(MENU_DEFAULTS)}}
+function saveMenus(){localStorage.setItem(MENU_KEY,JSON.stringify(menuItems));renderSubmenus()}
+function renderSubmenus(){for(const key of ['b','c','d','e','f','g']){const box=document.getElementById('submenu-items-'+key);box.innerHTML=(menuItems[key]||[]).map(item=>`<div class="submenu-item"><button class="submenu-link" onclick="openMenuItem('${key}','${item.id}')">${esc(item.label)}</button><button class="submenu-edit" onclick="editMenuItem('${key}','${item.id}')">수정</button><button class="submenu-delete" onclick="deleteMenuItem('${key}','${item.id}')">삭제</button></div>`).join('')}}
+function addMenuItem(key){const label=prompt('추가할 목록 이름을 입력하세요.');if(!label||!label.trim())return;menuItems[key].push({id:crypto.randomUUID(),label:label.trim()});saveMenus()}
+function editMenuItem(key,id){const item=menuItems[key].find(x=>x.id===id);if(!item)return;const label=prompt('목록 이름 수정',item.label);if(label&&label.trim()){item.label=label.trim();saveMenus()}}
+function deleteMenuItem(key,id){const item=menuItems[key].find(x=>x.id===id);if(item&&confirm(`“${item.label}” 목록을 삭제할까요?`)){menuItems[key]=menuItems[key].filter(x=>x.id!==id);saveMenus()}}
+function openMenuItem(key,id){const item=menuItems[key].find(x=>x.id===id);if(!item)return;if(item.page)showPage(item.page);else showComingSoon(item.label)}
 const defaults=['철거','목공','설비','전기','타일','도장','도배','금속','유리','가구','조명','방수'];
 let db=loadDB(), currentId=null, rows=[];
 db.categories=[...new Set(db.categories.map(c=>String(c).trim()).filter(Boolean))];
@@ -192,7 +208,7 @@ function exportCSV(){let e=snapshot();let lines=[['견적번호',e.no],['고객�
 // Inline data backup / restore
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='interior-master-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(){let inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=()=>{let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);persist();notice('백업을 복원했습니다.')}catch(e){notice('파일 형식이 올바르지 않습니다.')}};r.readAsText(f)};inp.click()}
-renderAll();newEstimate();showPage('estimates');
+renderAll();renderSubmenus();newEstimate();showPage('estimates');
 </script>
     <div id="im-login" style="
     position:fixed;
