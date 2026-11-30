@@ -12,6 +12,7 @@ header{background:#111c33;color:#fff;padding:18px 24px;display:flex;align-items:
 header .tag{font-size:11px;background:#263a61;padding:5px 9px;border-radius:20px;color:#dce6ff}
 .shell{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:220px 1fr;gap:18px}
 nav .submenu{padding:2px 0 8px 10px}nav .submenu button{font-size:13px;padding:9px 10px}nav .menu-parent{font-weight:800;display:flex;align-items:center;justify-content:space-between}.menu-arrow{font-size:18px;line-height:1;transition:transform .15s}nav .menu-parent[aria-expanded="true"] .menu-arrow{transform:rotate(180deg)}nav .submenu-item{display:flex;align-items:center;gap:4px}nav .submenu-item .submenu-link{flex:1;text-align:left;background:transparent;border:0;padding:8px 9px;font-weight:500}nav .submenu-item .submenu-edit,nav .submenu-item .submenu-delete{padding:4px 6px;font-size:11px}
+.estimate-tabs{display:flex;gap:8px;overflow:auto;position:sticky;top:0;z-index:5;padding:8px 0 12px;background:var(--bg)}.estimate-tabs button{white-space:nowrap}.estimate-tabs+*{scroll-margin-top:64px}#estimate-basic,#estimate-details,#estimate-extra,#estimate-settings,#estimate-preview{scroll-margin-top:64px}
 nav,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px}
 nav{padding:10px;height:max-content;position:sticky;top:12px}nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:8px;color:#455168;cursor:pointer;font-weight:600}nav button.active,nav button:hover{background:var(--soft);color:var(--primary)}
 main{min-width:0}.page{display:none}.page.active{display:block}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 16px;flex-wrap:wrap}h1{font-size:23px;margin:0}h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;margin-top:5px}
@@ -72,7 +73,8 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 </section>
 <section id="page-estimate" class="page">
 <div class="pagehead"><h1 id="estimateHeading">신규 견적서</h1><div class="actions no-print"><button onclick="saveEstimate()" class="primary">저장</button><button onclick="duplicateCurrent()">복사</button><button onclick="printQuote()">PDF / 인쇄</button><button onclick="exportCSV()">엑셀용 CSV</button></div></div>
-<div class="panel">
+<div class="estimate-tabs no-print"><button onclick="document.getElementById('estimate-basic').scrollIntoView({behavior:'smooth'})">기본정보</button><button onclick="document.getElementById('estimate-details').scrollIntoView({behavior:'smooth'})">상세견적</button><button onclick="document.getElementById('estimate-extra').scrollIntoView({behavior:'smooth'})">추가내용</button><button onclick="document.getElementById('estimate-settings').scrollIntoView({behavior:'smooth'})">기타설정</button><button onclick="document.getElementById('estimate-preview').scrollIntoView({behavior:'smooth'})">견적서미리보기</button></div>
+<div class="panel" id="estimate-basic">
 <div class="print-header"><h2>인테리어 공사 견적서</h2><p id="printCompany"></p></div>
 <h2>기본 정보</h2>
 <div class="formgrid">
@@ -86,7 +88,7 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <div class="field"><label>견적 유효기간</label><input id="qValidity" placeholder="예: 발행일로부터 15일"></div>
 </div><datalist id="customerOptions"></datalist>
 </div>
-<div class="panel">
+<div class="panel" id="estimate-details">
 <div class="between"><h2>공정별 견적 내역</h2><div class="actions no-print"><button onclick="addRow()">＋ 품목 추가</button><button onclick="addCategoryBlock()">＋ 공정 선택 추가</button></div></div>
 <div class="tablewrap"><table id="estimateTable"><thead>
 <tr>
@@ -99,7 +101,7 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 </thead><tbody id="lineItems"></tbody></table></div>
 <p class="hint">▶ 버튼으로 세부 견적을 펼치세요. 상세 항목의 금액은 공정별 금액에 자동 합산됩니다.</p>
 </div>
-<div class="panel">
+<div class="panel" id="estimate-settings">
 <h2>원가 및 이윤 설정</h2>
 <div class="formgrid">
 <div class="field"><label>일반관리비 (%)</label><input id="overheadRate" type="number" min="0" step=".1" value="5" oninput="calculate()"></div>
@@ -109,12 +111,13 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 </div>
 <div class="hint">가산율은 원가에 비율을 더하는 방식이며, 마진율은 공급가액에서 이익이 차지하는 비율입니다. 일반관리비는 원가 기준으로 계산합니다.</div>
 </div>
-<div class="panel">
-<div class="between"><h2>견적 요약</h2><span class="pill">자동 계산</span></div>
+<div class="panel" id="estimate-extra">
+<div class="between"><h2>추가내용 및 견적 요약</h2><span class="pill">자동 계산</span></div>
 <div class="totalbox" id="totals"></div>
 <div class="field no-print" style="margin-top:14px"><label>비고 / 견적 조건</label><textarea id="qMemo" rows="3" placeholder="공사 범위, 제외 사항, 결제 조건 등을 입력하세요."></textarea></div>
 <div class="print-only" id="printMemo"></div>
 </div>
+<div class="panel" id="estimate-preview"><h2>견적서 미리보기</h2><p class="hint">PDF / 인쇄를 누르면 현재 고객정보와 공정별 견적을 인쇄 형식으로 확인할 수 있습니다.</p></div>
 </section>
 <section id="page-estimates" class="page">
 <div class="pagehead"><h1>견적서 목록</h1><button class="primary" onclick="newEstimate()">＋ 새 견적</button></div>
