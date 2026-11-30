@@ -100,7 +100,7 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <aside class="floorplan-box"><h2>평면도</h2><div class="floorplan-toolbar" id="floorplanToolbar" hidden><button type="button" title="왼쪽으로 회전" aria-label="왼쪽으로 회전" onclick="rotateFloorplan(-90)">↶</button><button type="button" title="오른쪽으로 회전" aria-label="오른쪽으로 회전" onclick="rotateFloorplan(90)">↷</button><button type="button" title="평면도 삭제" aria-label="평면도 삭제" onclick="deleteFloorplan()">🗑</button></div><div class="floorplan-empty" id="floorplanPreview">등록된 평면도가 없습니다.</div><div class="floorplan-controls"><div class="actions"><button type="button" onclick="document.getElementById('floorplanFile').click()">평면도 직접 업로드</button><input id="floorplanFile" type="file" accept="image/*" hidden onchange="handleFloorplanUpload(this)"><button type="button" onclick="searchFloorplan()">평면도 검색</button></div></div></aside></div>
 </div>
 <div class="panel estimate-section-hidden" id="estimate-details">
-<h2>공정별 상세견적</h2><div class="detail-workspace"><div class="detail-category-tabs" id="detailCategoryTabs"></div><div class="detail-items-panel"><div class="between"><h3 id="detailCategoryHeading">가설</h3><button class="no-print" onclick="addRow()">＋ 목록 추가</button></div>
+<div class="detail-workspace"><div class="detail-category-tabs" id="detailCategoryTabs"></div><div class="detail-items-panel"><div class="between"><h3 id="detailCategoryHeading">가설</h3><button class="no-print" onclick="addRow()">＋ 목록 추가</button></div>
 <div class="tablewrap"><table id="estimateTable"><thead>
 <tr>
 <th>공정</th>
