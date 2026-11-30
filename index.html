@@ -13,6 +13,7 @@ header .tag{font-size:11px;background:#263a61;padding:5px 9px;border-radius:20px
 .shell{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:220px 1fr;gap:18px}
 nav .submenu{padding:2px 0 8px 10px}nav .submenu button{font-size:13px;padding:9px 10px}nav .menu-parent{font-weight:800;display:flex;align-items:center;justify-content:space-between}.menu-arrow{font-size:18px;line-height:1;transition:transform .15s}nav .menu-parent[aria-expanded="true"] .menu-arrow{transform:rotate(180deg)}nav .submenu-item{display:flex;align-items:center;gap:4px}nav .submenu-item .submenu-link{flex:1;text-align:left;background:transparent;border:0;padding:8px 9px;font-weight:500}nav .submenu-item .submenu-edit,nav .submenu-item .submenu-delete{padding:4px 6px;font-size:11px}
 .address-search-row{grid-column:2;display:flex;gap:8px;align-items:center}.address-search-row input{flex:1}.address-search-row button{white-space:nowrap}.estimate-tabs{display:flex;gap:8px;overflow:auto;position:sticky;top:0;z-index:5;padding:8px 0 12px;background:var(--bg)}.estimate-tabs button{white-space:nowrap}.estimate-tabs button.active{background:var(--primary);border-color:var(--primary);color:#fff}.estimate-tabs+*{scroll-margin-top:64px}#estimate-basic,#estimate-details,#estimate-extra,#estimate-settings,#estimate-preview{scroll-margin-top:64px}.estimate-section-hidden{display:none!important}
+.detail-workspace{display:grid;grid-template-columns:175px minmax(0,1fr);gap:16px}.detail-category-tabs{display:flex;flex-direction:column;gap:5px;max-height:72vh;overflow:auto}.detail-category-tabs button{text-align:left;width:100%;padding:9px 10px}.detail-category-tabs button.active{background:var(--primary);border-color:var(--primary);color:#fff}.detail-items-panel{min-width:0}.detail-items-panel h3{margin:0;font-size:16px}@media(max-width:800px){.detail-workspace{grid-template-columns:1fr}.detail-category-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-height:260px}.detail-category-tabs button{font-size:12px;padding:8px 6px}}
 @media print{.estimate-section-hidden{display:block!important}}
 .floorplan-empty img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;transition:transform .15s}.floorplan-toolbar{display:flex;justify-content:flex-end;gap:6px;margin:8px 0}.floorplan-toolbar button{min-width:36px;padding:6px 9px;font-size:18px;line-height:1}.floorplan-controls{margin-top:10px}.floorplan-controls .actions{gap:8px}.floorplan-controls button{min-height:38px}
 nav,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px}
@@ -99,7 +100,7 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <aside class="floorplan-box"><h2>평면도</h2><div class="floorplan-toolbar" id="floorplanToolbar" hidden><button type="button" title="왼쪽으로 회전" aria-label="왼쪽으로 회전" onclick="rotateFloorplan(-90)">↶</button><button type="button" title="오른쪽으로 회전" aria-label="오른쪽으로 회전" onclick="rotateFloorplan(90)">↷</button><button type="button" title="평면도 삭제" aria-label="평면도 삭제" onclick="deleteFloorplan()">🗑</button></div><div class="floorplan-empty" id="floorplanPreview">등록된 평면도가 없습니다.</div><div class="floorplan-controls"><div class="actions"><button type="button" onclick="document.getElementById('floorplanFile').click()">평면도 직접 업로드</button><input id="floorplanFile" type="file" accept="image/*" hidden onchange="handleFloorplanUpload(this)"><button type="button" onclick="searchFloorplan()">평면도 검색</button></div></div></aside></div>
 </div>
 <div class="panel estimate-section-hidden" id="estimate-details">
-<div class="between"><h2>공정별 견적 내역</h2><div class="actions no-print"><button onclick="addRow()">＋ 품목 추가</button><button onclick="addCategoryBlock()">＋ 공정 선택 추가</button></div></div>
+<h2>공정별 상세견적</h2><div class="detail-workspace"><div class="detail-category-tabs" id="detailCategoryTabs"></div><div class="detail-items-panel"><div class="between"><h3 id="detailCategoryHeading">가설</h3><button class="no-print" onclick="addRow()">＋ 목록 추가</button></div>
 <div class="tablewrap"><table id="estimateTable"><thead>
 <tr>
 <th>공정</th>
@@ -109,7 +110,7 @@ title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 
 <th>비고</th>
 </tr>
 </thead><tbody id="lineItems"></tbody></table></div>
-<p class="hint">▶ 버튼으로 세부 견적을 펼치세요. 상세 항목의 금액은 공정별 금액에 자동 합산됩니다.</p>
+<p class="hint">현재 공정의 목록을 추가하고 금액을 입력하세요. 상세 항목 금액은 견적 합계에 자동 반영됩니다.</p></div></div>
 </div>
 <div class="panel estimate-section-hidden" id="estimate-settings">
 <h2>원가 및 이윤 설정</h2>
@@ -160,6 +161,8 @@ function editMenuItem(key,id){const item=menuItems[key].find(x=>x.id===id);if(!i
 function deleteMenuItem(key,id){const item=menuItems[key].find(x=>x.id===id);if(item&&confirm(`“${item.label}” 목록을 삭제할까요?`)){menuItems[key]=menuItems[key].filter(x=>x.id!==id);saveMenus()}}
 function openMenuItem(key,id){const item=menuItems[key].find(x=>x.id===id);if(!item)return;if(item.page)showPage(item.page);else showComingSoon(item.label)}
 const defaults=['철거','목공','설비','전기','타일','도장','도배','금속','유리','가구','조명','방수'];
+const detailCategories=['가설','철거','설비','확장','전기','창호','단열','목공','공용욕실','안방욕실','도장','도배','마루','조명','탄성','가구','기타','시스템에어컨'];
+let activeDetailCategory=detailCategories[0];
 let db=loadDB(), currentId=null, rows=[], floorplanData='';
 db.categories=[...new Set(db.categories.map(c=>String(c).trim()).filter(Boolean))];
 function nextNo(){const y=new Date().getFullYear();let n=Number(db.sequences?.[y])||0;for(const e of db.estimates){const m=String(e.no).match(/^(?:견적-)?(\d{4})(?:\d{4})?-(\d+)(?:-복사)?$/);if(m&&Number(m[1])===y)n=Math.max(n,Number(m[2]));}return y+"-"+String(n+1).padStart(3,"0");}
@@ -182,6 +185,10 @@ function rotateFloorplan(degrees){floorplanRotation=(floorplanRotation+degrees+3
 function deleteFloorplan(){floorplanData='';floorplanRotation=0;renderFloorplan();notice('평면도를 삭제했습니다.')}
 function renderFloorplan(){const box=document.getElementById('floorplanPreview'),toolbar=document.getElementById('floorplanToolbar');if(!box)return;toolbar.hidden=!floorplanData;box.innerHTML=floorplanData?`<img src="${floorplanData}" alt="업로드한 평면도" style="transform:rotate(${floorplanRotation}deg)">`:'등록된 평면도가 없습니다.'}
 function showComingSoon(name){notice(name+' 기능은 준비 중입니다.')}
+function selectDetailCategory(category){activeDetailCategory=category;renderDetailTabs();renderRows()}
+function renderDetailTabs(){const tabs=document.getElementById('detailCategoryTabs');if(!tabs)return;tabs.innerHTML=detailCategories.map(category=>`<button type="button" class="${category===activeDetailCategory?'active':''}" onclick="selectDetailCategory('${category}')">${category}<span class="muted"> (${rows.filter(r=>r.cat===category).length})</span></button>`).join('');const heading=document.getElementById('detailCategoryHeading');if(heading)heading.textContent=activeDetailCategory}
+function filterDetailRows(){renderDetailTabs();let show=true;for(const tr of lineItems.children){if(tr.classList.contains('parent-row')){show=tr.querySelector('select')?.value===activeDetailCategory;tr.hidden=!show}else if(tr.classList.contains('detail-wrap'))tr.hidden=!show}}
+new MutationObserver(filterDetailRows).observe(lineItems,{childList:true});lineItems.addEventListener('change',event=>{if(event.target.matches('select[aria-label="공정"]')){activeDetailCategory=event.target.value;renderDetailTabs();renderRows()}});
 function renderAll(){renderDashboard();renderEstimates();renderMaterials();renderCategories();renderCustomers();customerOptions()}
 function renderDashboard(){statQuotes.textContent=db.estimates.length+'건';statMaterials.textContent=db.materials.length+'개';statCustomers.textContent=db.customers.length+'명';statCategories.textContent=db.categories.length+'개';let a=[...db.estimates].reverse().slice(0,5);recentList.innerHTML=a.length?a.map(e=>`<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${esc(e.no)}</b> · ${esc(e.customer)}<div class="muted">${esc(e.site)} · ${esc(e.date)}</div></div><b>${money(e.final)}</b></div>`).join(''):'아직 저장된 견적서가 없습니다.'}
 function customerOptions(){customerOptionsEl=document.getElementById('customerOptions');customerOptionsEl.innerHTML=db.customers.map(c=>`<option value="${esc(c.name)}">`).join('')}
@@ -198,9 +205,9 @@ function editMaterial(i){let m=db.materials[i];let name=prompt('자재명',m.nam
 function removeMaterial(i){if(confirm('자재를 삭제할까요?')){db.materials.splice(i,1);persist()}}
 function addCustomer(){let name=prompt('고객명');if(!name)return;db.customers.push({name,phone:prompt('연락처','')||'',site:prompt('현장명','')||'',address:prompt('주소','')||''});persist()}
 function editCustomer(i){let c=db.customers[i];c.name=prompt('고객명',c.name)??c.name;c.phone=prompt('연락처',c.phone)??c.phone;c.site=prompt('현장명',c.site)??c.site;c.address=prompt('주소',c.address)??c.address;persist()}
-function blankRow(){return {cat:db.categories[0]||'기타',name:'',spec:'',note:'',unit:'식',qty:1,amount:0,mat:0,labor:0,other:0}}
+function blankRow(){return {cat:activeDetailCategory,name:'',spec:'',note:'',unit:'식',qty:1,amount:0,mat:0,labor:0,other:0}}
 function newEstimate(){currentId=null;rows=[blankRow()];floorplanData='';set('qNo',nextNo());set('qDate',new Date().toISOString().slice(0,10));set('qName','');set('qAuthor','관리자');['qCustomer','qPhone','qEmail','qSite','qAddress','qAddressDetail','qPeriod','qValidity','qMemo'].forEach(x=>set(x,''));set('qBuilding','주택');set('qArea','');set('overheadRate',5);set('profitMode','markup');set('profitRate',12);set('vatMode','separate');estimateHeading.textContent='신규 견적서';renderRows();renderFloorplan();showPage('estimate')}
-function addRow(){rows.push(blankRow());renderRows()}
+function addRow(){rows.push({...blankRow(),cat:activeDetailCategory});renderRows()}
 function addCategoryBlock(){let c=prompt('추가할 공정을 선택하거나 새 공정명을 입력하세요.',db.categories[0]||'');if(!c||!c.trim())return;c=c.trim();if(!db.categories.includes(c)){db.categories.push(c);persist()}rows.push({...blankRow(),cat:c});openDetails(rows.length-1)}
 const detailDefaults={'철거':['철거 인건비','보양 자재','폐기물 처리','폐기물 운반','장비 사용료'],'목공':['목공 인건비','목재 및 합판','부자재'],'설비':['설비 인건비','배관 자재','장비 사용료'],'전기':['전기 인건비','전선 및 부자재'],'타일':['타일 인건비','타일 자재','부자재']};
 function detailRow(name='',type='경비'){return {name,type,unit:'식',qty:1,price:0}}
