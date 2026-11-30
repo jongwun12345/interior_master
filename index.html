@@ -208,5 +208,146 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 function restore(){let inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=()=>{let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);persist();notice('백업을 복원했습니다.')}catch(e){notice('파일 형식이 올바르지 않습니다.')}};r.readAsText(f)};inp.click()}
 renderAll();newEstimate();
 </script>
+    <div id="im-login" style="
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:#111c33;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+">
+    <div style="
+        background:white;
+        padding:40px;
+        border-radius:16px;
+        width:360px;
+        max-width:90%;
+        text-align:center;
+        box-shadow:0 10px 40px #0004;
+    ">
+        <h2 style="color:#111c33;">
+            INTERIOR MASTER
+        </h2>
+
+        <p style="color:#687386;">
+            관리자 전용 견적 시스템
+        </p>
+
+        <hr style="border:0;border-top:1px solid #ddd;">
+
+        <h3>관리자 로그인</h3>
+
+        <form id="im-login-form">
+            <input
+                type="password"
+                id="im-password"
+                placeholder="접속 비밀번호 입력"
+                autocomplete="current-password"
+                required
+                style="
+                    width:100%;
+                    padding:14px;
+                    margin:15px 0;
+                    border:1px solid #ddd;
+                    border-radius:8px;
+                    font-size:16px;
+                    box-sizing:border-box;
+                "
+            >
+
+            <button type="submit" style="
+                width:100%;
+                padding:14px;
+                background:#2457d6;
+                color:white;
+                border:0;
+                border-radius:8px;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                접속하기
+            </button>
+        </form>
+
+        <p id="im-login-error" style="
+            color:red;
+            font-size:13px;
+        "></p>
+    </div>
+</div>
+
+<script>
+(function(){
+
+    const PASSWORD = "alsk1010@#$";
+    const SESSION_KEY = "im_login_v1";
+
+    const loginScreen =
+        document.getElementById("im-login");
+
+    const passwordInput =
+        document.getElementById("im-password");
+
+    function unlock(){
+        sessionStorage.setItem(SESSION_KEY, "true");
+        document.body.classList.add("im-unlocked");
+        loginScreen.style.display = "none";
+    }
+
+    document.getElementById("im-login-form")
+        .addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        if(passwordInput.value === PASSWORD){
+            passwordInput.value = "";
+            unlock();
+        }else{
+            document.getElementById(
+                "im-login-error"
+            ).textContent = "비밀번호가 틀렸습니다.";
+
+            passwordInput.value = "";
+            passwordInput.focus();
+        }
+    });
+
+    if(sessionStorage.getItem(SESSION_KEY) === "true"){
+        unlock();
+    }
+
+    const logoutButton =
+        document.createElement("button");
+
+    logoutButton.textContent = "로그아웃";
+
+    logoutButton.style.cssText = `
+        background:#263a61;
+        color:white;
+        border:1px solid #536789;
+        padding:8px 14px;
+        border-radius:8px;
+        cursor:pointer;
+        margin-left:10px;
+    `;
+
+    logoutButton.addEventListener("click", function(){
+
+        if(confirm("로그아웃 하시겠습니까?")){
+            sessionStorage.removeItem(SESSION_KEY);
+            location.reload();
+        }
+
+    });
+
+    const header = document.querySelector("header");
+
+    if(header){
+        header.appendChild(logoutButton);
+    }
+
+})();
+</script>
 </body></html>
 <!-- Netlify 자동 배포 테스트 -->
