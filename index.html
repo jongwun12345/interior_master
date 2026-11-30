@@ -140,7 +140,7 @@ function val(id){return document.getElementById(id).value}
 function set(id,v){document.getElementById(id).value=v??''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function notice(s){let n=document.getElementById('notice');n.textContent=s;n.style.display='block';setTimeout(()=>n.style.display='none',2200)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='estimates')renderEstimates();if(p==='materials')renderMaterials();if(p==='categories')renderCategories();if(p==='customers')renderCustomers()}
 function toggleSubmenu(button){const submenu=button.nextElementSibling;const expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));submenu.classList.toggle('hidden',expanded)}
 function showComingSoon(name){notice(name+' 기능은 준비 중입니다.')}
