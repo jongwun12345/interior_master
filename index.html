@@ -349,19 +349,23 @@ renderAll();newEstimate();
 
 })();
 </script>
-    <!-- 프리미엄 디자인 시작 -->
+<!-- 미니멀 디자인 시작 -->
 <style>
+
 :root {
-    --bg: #f5f3ef;
+    --bg: #f5f6f8;
     --card: #ffffff;
-    --ink: #242424;
-    --muted: #81796d;
-    --line: #e5dfd5;
-    --primary: #94733e;
-    --soft: #f1e9da;
-    --gold: #c5a66c;
-    --green: #087b55;
-    --red: #c0392b;
+    --ink: #252b36;
+    --muted: #7c8594;
+    --line: #e3e6eb;
+    --primary: #34465f;
+    --soft: #edf1f6;
+    --green: #16805d;
+    --red: #dc4545;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
@@ -369,79 +373,101 @@ body {
     color: var(--ink);
     font-family: "Pretendard", "Noto Sans KR",
                  "Malgun Gothic", sans-serif;
+    transition: background .2s, color .2s;
 }
 
+/* 상단 헤더 */
+
 header {
-    background: #191919;
-    border-bottom: 2px solid var(--gold);
-    padding: 22px 30px;
+    background: var(--card);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 28px;
 }
 
 .brand {
-    color: #d4b477;
-    font-size: 24px;
+    color: var(--ink);
+    font-size: 23px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: -1px;
 }
 
 .brand small {
-    color: #a99b84;
+    display: block;
+    color: var(--muted);
     font-size: 10px;
     letter-spacing: 2px;
-    margin-top: 7px;
+    margin-top: 6px;
 }
 
 header .tag {
-    background: #303030;
-    color: #c5a66c;
-    border: 1px solid #544631;
+    background: var(--soft);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 6px;
 }
+
+/* 전체 레이아웃 */
 
 .shell {
-    max-width: 1800px;
-    grid-template-columns: 240px minmax(0,1fr);
-    gap: 24px;
-    padding: 24px;
+    max-width: 1920px;
+    grid-template-columns: 230px minmax(0,1fr);
+    gap: 22px;
+    padding: 22px;
 }
 
+/* 왼쪽 사이드바 */
+
 nav {
-    background: #222222;
-    border: 1px solid #383838;
-    border-radius: 14px;
-    padding: 14px;
-    min-height: 75vh;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 78vh;
+    align-self: start;
 }
 
 nav::before {
     content: "WORKSPACE";
     display: block;
-    color: #a89471;
+    color: var(--muted);
     font-size: 10px;
-    letter-spacing: 3px;
-    padding: 15px 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 18px 12px;
 }
 
 nav button {
-    color: #d0ccc5;
-    padding: 15px 12px;
-    margin-bottom: 5px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
     border-radius: 8px;
+    padding: 14px 12px;
+    margin-bottom: 4px;
     font-size: 14px;
+    font-weight: 500;
     transition: background .2s, color .2s;
 }
 
-nav button:hover,
-nav button.active {
-    background: #403725;
-    color: #e5c88e;
-    box-shadow: inset 3px 0 #c5a66c;
+nav button:hover {
+    background: var(--soft);
+    color: var(--ink);
 }
+
+nav button.active {
+    background: var(--soft);
+    color: var(--primary);
+    font-weight: 700;
+    box-shadow: inset 3px 0 var(--primary);
+}
+
+/* 대시보드 및 카드 */
 
 .panel, .stat {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 4px 18px #00000006;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #00000004;
 }
 
 .panel {
@@ -449,68 +475,95 @@ nav button.active {
 }
 
 .stat {
-    padding: 22px;
-    border-top: 3px solid var(--gold);
+    padding: 24px;
 }
 
 .stat strong {
-    color: var(--primary);
-    font-size: 28px;
+    color: var(--ink);
+    font-size: 30px;
     font-weight: 800;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
 }
 
 .stat span {
     color: var(--muted);
+    font-size: 13px;
 }
 
 h1 {
+    color: var(--ink);
     font-size: 26px;
     font-weight: 800;
     letter-spacing: -1px;
 }
 
 h2 {
+    color: var(--ink);
     font-size: 17px;
     font-weight: 700;
 }
+
+/* 버튼 디자인 */
 
 button {
     background: var(--card);
     color: var(--ink);
     border: 1px solid var(--line);
+    border-radius: 7px;
     transition: background .2s, color .2s;
 }
 
+button:hover {
+    background: var(--soft);
+}
+
 button.primary {
-    background: #94733e;
-    border-color: #94733e;
-    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
 }
 
 button.primary:hover {
-    background: #785b2e;
+    filter: brightness(1.1);
 }
 
 button.danger {
     color: var(--red);
 }
 
+/* 견적서 입력창 */
+
 input, select, textarea {
     background: var(--card);
     color: var(--ink);
-    border-color: var(--line);
-    border-radius: 8px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 14px;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid #c5a66c;
-    border-color: #94733e;
+    outline: 2px solid #8da5c455;
+    border-color: #8da5c4;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
 }
 
 .field label {
     color: var(--muted);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* 공정별 견적 테이블 */
+
+table {
+    font-variant-numeric: tabular-nums;
 }
 
 th {
@@ -518,10 +571,11 @@ th {
     color: var(--ink);
     font-weight: 700;
     padding: 13px 9px;
+    border-color: var(--line);
 }
 
 td {
-    padding: 11px 9px;
+    padding: 10px 9px;
     border-color: var(--line);
 }
 
@@ -532,49 +586,87 @@ tbody tr:hover {
 .pill {
     background: var(--soft);
     color: var(--primary);
+    border-radius: 6px;
 }
+
+/* 견적 합계 */
 
 .totalrow.final {
     color: var(--primary);
     font-size: 24px;
     font-weight: 800;
-    border-top: 2px solid var(--gold);
-    margin-top: 10px;
+    border-top: 2px solid var(--line);
+    margin-top: 12px;
 }
 
-.refresh-btn,
-#premium-theme-btn {
-    background: #303030;
-    color: #d4b477;
-    border: 1px solid #64553d;
+/* 화면 모드 전환 버튼 */
+
+#minimal-theme-btn {
+    background: var(--soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 8px 12px;
+    padding: 9px 14px;
     cursor: pointer;
+    margin-left: 8px;
+}
+
+/* 로그인 화면 디자인 */
+
+#im-login {
+    background: #edf0f4 !important;
+}
+
+#im-login > div {
+    background: var(--card) !important;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 40px #0000000d !important;
+}
+
+#im-login h2,
+#im-login h3 {
+    color: var(--ink) !important;
+}
+
+#im-login input {
+    background: var(--bg) !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+
+#im-login button {
+    background: var(--primary) !important;
+    color: #ffffff !important;
 }
 
 /* 다크 모드 */
 
-html[data-premium-theme="dark"] {
-    --bg: #151515;
-    --card: #242424;
-    --ink: #eeeae2;
-    --muted: #aaa195;
-    --line: #3b3935;
-    --primary: #d4b477;
-    --soft: #332e25;
+html[data-minimal-theme="dark"] {
+    --bg: #15171b;
+    --card: #202329;
+    --ink: #e8ebf0;
+    --muted: #9da5b2;
+    --line: #363b44;
+    --primary: #5578bb;
+    --soft: #2b3039;
+    --green: #5cc99b;
     --red: #ff8585;
-    --green: #69cda5;
     color-scheme: dark;
 }
 
-html[data-premium-theme="dark"] .panel,
-html[data-premium-theme="dark"] .stat {
-    box-shadow: 0 4px 18px #00000022;
+html[data-minimal-theme="dark"] #im-login {
+    background: #15171b !important;
 }
 
-/* 모바일 및 태블릿 */
+html[data-minimal-theme="dark"] .panel,
+html[data-minimal-theme="dark"] .stat {
+    box-shadow: none;
+}
 
-@media(max-width:900px) {
+/* 모바일 및 태블릿 대응 */
+
+@media (max-width: 900px) {
+
     .shell {
         grid-template-columns: 1fr;
         padding: 12px;
@@ -584,7 +676,7 @@ html[data-premium-theme="dark"] .stat {
     nav {
         min-height: auto;
         display: flex;
-        overflow: auto;
+        overflow-x: auto;
     }
 
     nav::before {
@@ -602,22 +694,27 @@ html[data-premium-theme="dark"] .stat {
     }
 
     .brand {
-        font-size: 19px;
+        font-size: 18px;
+    }
+
+    .panel {
+        padding: 14px;
     }
 }
 
-/* 견적서 인쇄 시 흰색 유지 */
+/* 인쇄 및 PDF 출력 */
 
 @media print {
-    html[data-premium-theme],
+
+    html[data-minimal-theme],
     html {
         --bg: #ffffff;
         --card: #ffffff;
         --ink: #111111;
-        --line: #dddddd;
         --muted: #555555;
-        --soft: #f3f3f3;
+        --line: #dddddd;
         --primary: #111111;
+        --soft: #f3f3f3;
         color-scheme: light;
     }
 
@@ -629,37 +726,38 @@ html[data-premium-theme="dark"] .stat {
     .panel {
         box-shadow: none;
         border: 0;
-        padding: 5px;
     }
 
-    #premium-theme-btn {
+    #minimal-theme-btn {
         display: none !important;
     }
 }
+
 </style>
 
 <script>
 (function () {
 
-    const THEME_KEY = "interior_premium_theme";
+    const THEME_KEY = "interior_minimal_theme";
+    const COMPANY_NAME = "종운은아 인테리어하우스";
+
+    // 브라우저 탭 이름 변경
 
     document.title =
-        "종운은아 인테리어하우스 | 견적 관리";
+        COMPANY_NAME + " | 견적 관리";
+
+    // 상단 프로그램 이름 변경
 
     const brand = document.querySelector(".brand");
 
     if (brand) {
 
         Array.from(brand.childNodes).forEach(function(node) {
-            if (
-                node.nodeType === 3 &&
-                node.textContent.includes("INTERIOR MASTER")
-            ) {
-                node.textContent =
-                    node.textContent.replace(
-                        "INTERIOR MASTER",
-                        "종운은아 인테리어하우스"
-                    );
+
+            if (node.nodeType === 3 &&
+                node.textContent.trim()) {
+
+                node.textContent = COMPANY_NAME;
             }
         });
 
@@ -667,34 +765,40 @@ html[data-premium-theme="dark"] .stat {
 
         if (small) {
             small.textContent =
-                "PREMIUM INTERIOR & CONSTRUCTION";
+                "INTERIOR & CONSTRUCTION";
         }
     }
+
+    // 로그인 화면 이름 변경
 
     const loginScreen =
         document.getElementById("im-login");
 
     if (loginScreen) {
+
         const loginTitle =
             loginScreen.querySelector("h2");
 
         if (loginTitle) {
-            loginTitle.textContent =
-                "종운은아 인테리어하우스";
+            loginTitle.textContent = COMPANY_NAME;
         }
     }
+
+    // 화면 모드 버튼 생성
 
     const themeButton =
         document.createElement("button");
 
-    themeButton.id = "premium-theme-btn";
+    themeButton.id = "minimal-theme-btn";
     themeButton.type = "button";
     themeButton.title = "화면 모드 변경";
+
+    // 라이트 및 다크 모드 적용
 
     function applyTheme(theme) {
 
         document.documentElement.setAttribute(
-            "data-premium-theme", theme
+            "data-minimal-theme", theme
         );
 
         localStorage.setItem(THEME_KEY, theme);
@@ -709,7 +813,7 @@ html[data-premium-theme="dark"] .stat {
 
         const current =
             document.documentElement.getAttribute(
-                "data-premium-theme"
+                "data-minimal-theme"
             );
 
         applyTheme(
@@ -723,12 +827,15 @@ html[data-premium-theme="dark"] .stat {
         header.appendChild(themeButton);
     }
 
+    // 마지막으로 사용한 화면 모드 기억
+
     applyTheme(
         localStorage.getItem(THEME_KEY) || "light"
     );
 
 })();
 </script>
-<!-- 프리미엄 디자인 끝 -->
+<!-- 미니멀 디자인 끝 -->
+
 </body></html>
 <!-- Netlify 자동 배포 테스트 -->
