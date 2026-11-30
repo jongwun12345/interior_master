@@ -41,12 +41,13 @@ onclick="window.location.reload()"
 title="새로고침" aria-label="새로고침">↻</button> <small>인테리어 견적 · 실행 원가 관리</small></div><span class="tag">초기 버전 · 이 브라우저에 데이터 저장</span></header>
 <div class="shell">
 <nav class="no-print">
-<button class="active" data-page="dashboard">▦ 대시보드</button>
-<button data-page="estimate">＋ 견적서 작성</button>
-<button data-page="estimates">▤ 견적서 목록</button>
-<button data-page="materials">▣ 자재 단가 관리</button>
-<button data-page="categories">☷ 공정 관리</button>
-<button data-page="customers">♙ 고객 및 현장</button>
+<button class="active" data-page="estimates">▤ 견적&계약관리</button>
+<button data-page="materials">▣ 자재&시공관리</button>
+<button data-page="schedule" onclick="showComingSoon('공정일정')">▦ 공정일정</button>
+<button data-page="settlement" onclick="showComingSoon('정산관리')">▤ 정산관리</button>
+<button data-page="portfolio" onclick="showComingSoon('포트폴리오')">▧ 포트폴리오</button>
+<button data-page="checklist" onclick="showComingSoon('체크리스트')">☷ 체크리스트</button>
+<button data-page="partners" onclick="showComingSoon('협력업체')">♙ 협력업체</button>
 </nav>
 <main>
 <section id="page-dashboard" class="page active">
@@ -133,6 +134,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function notice(s){let n=document.getElementById('notice');n.textContent=s;n.style.display='block';setTimeout(()=>n.style.display='none',2200)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='estimates')renderEstimates();if(p==='materials')renderMaterials();if(p==='categories')renderCategories();if(p==='customers')renderCustomers()}
+function showComingSoon(name){notice(name+' 기능은 준비 중입니다.')}
 function renderAll(){renderDashboard();renderEstimates();renderMaterials();renderCategories();renderCustomers();customerOptions()}
 function renderDashboard(){statQuotes.textContent=db.estimates.length+'건';statMaterials.textContent=db.materials.length+'개';statCustomers.textContent=db.customers.length+'명';statCategories.textContent=db.categories.length+'개';let a=[...db.estimates].reverse().slice(0,5);recentList.innerHTML=a.length?a.map(e=>`<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${esc(e.no)}</b> · ${esc(e.customer)}<div class="muted">${esc(e.site)} · ${esc(e.date)}</div></div><b>${money(e.final)}</b></div>`).join(''):'아직 저장된 견적서가 없습니다.'}
 function customerOptions(){customerOptionsEl=document.getElementById('customerOptions');customerOptionsEl.innerHTML=db.customers.map(c=>`<option value="${esc(c.name)}">`).join('')}
@@ -181,7 +183,7 @@ function exportCSV(){let e=snapshot();let lines=[['견적번호',e.no],['고객�
 // Inline data backup / restore
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='interior-master-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(){let inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=()=>{let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);persist();notice('백업을 복원했습니다.')}catch(e){notice('파일 형식이 올바르지 않습니다.')}};r.readAsText(f)};inp.click()}
-renderAll();newEstimate();
+renderAll();newEstimate();showPage('estimates');
 </script>
     <div id="im-login" style="
     position:fixed;
